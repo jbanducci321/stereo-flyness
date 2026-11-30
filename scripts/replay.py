@@ -52,9 +52,11 @@ def main() -> int:
         print(f"Can't find the level for '{log.summary.level}'. Pass it with --level.")
         return 1
     run_info = Path(args.run) / "run.json"  # brain runs say who drove the cube (fly_log)
-    driver = json.loads(run_info.read_text(encoding="utf-8")).get("driver") if run_info.exists() else None
+    info = json.loads(run_info.read_text(encoding="utf-8")) if run_info.exists() else {}
+    driver = info.get("driver")
+    exploratory = "exploratory" in (info.get("status") or "")  # iteration-2 runs say so (D55)
     brain = None if args.no_brain else BrainTrack.load(args.run)  # brain runs log brain.parquet (fly_log)
-    timeline = Timeline(Level.load(level_path), log, driver=driver, brain=brain)
+    timeline = Timeline(Level.load(level_path), log, driver=driver, brain=brain, exploratory=exploratory)
 
     if args.export:
         out = args.out or ROOT / "results" / "replays" / f"{args.run.name}.mp4"

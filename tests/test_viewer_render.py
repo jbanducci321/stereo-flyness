@@ -7,7 +7,7 @@ from stereo_flyness.game.engine import Game
 from stereo_flyness.game.level import Box, Level, Portal
 from stereo_flyness.game.objects import hitbox
 from stereo_flyness.game.recorder import play
-from stereo_flyness.viewer.render import (COLOURS, LABEL_STRIP, SCALE, SIZE, Camera, game_area, render_frame,
+from stereo_flyness.viewer.render import (COLOURS, LABEL_STRIP, NOTE_LINE, SCALE, SIZE, Camera, game_area, render_frame,
                                            save_still, spike_polygons)
 from stereo_flyness.viewer.timeline import Timeline
 
@@ -102,6 +102,23 @@ def test_the_driver_label_has_its_own_strip_the_game_never_draws_into():
     assert tuple(COLOURS["ground"]) not in colours and tuple(COLOURS["outline"]) in colours
     assert game_area(surface, tl).get_height() == SIZE[1] - LABEL_STRIP
     assert game_area(surface, make_timeline()).get_height() == SIZE[1]  # no label, no strip
+
+
+def test_exploratory_runs_get_a_second_label_line_and_part_1_runs_dont():
+    """D55: every Part 2 video says it's exploratory. Part 1 replays look as they did."""
+    surface = pygame.Surface(SIZE)
+    plain = make_timeline()
+    plain.driver = "fly"
+    render_frame(surface, plain, 0)
+    one_line = pygame.surfarray.array3d(surface).copy()
+    tl = make_timeline()
+    tl.driver, tl.exploratory = "fly", True
+    render_frame(surface, tl, 0)
+    assert game_area(surface, tl).get_height() == SIZE[1] - LABEL_STRIP - NOTE_LINE
+    note = pygame.surfarray.array3d(surface.subsurface((0, SIZE[1] - NOTE_LINE + 2, SIZE[0], NOTE_LINE - 4)))
+    assert len({tuple(c) for c in note.reshape(-1, 3)}) > 1  # text drawn on the second line
+    assert (pygame.surfarray.array3d(surface) != one_line).any()
+    assert game_area(surface, plain).get_height() == SIZE[1] - LABEL_STRIP
 
 
 def test_spikes_fill_their_visual_cell_and_point_away_from_what_holds_them():
