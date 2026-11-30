@@ -105,6 +105,7 @@ The same order for every fix, each step fixed in writing before it ran:
 - **A shifted-mean sweep:** whether any mean threshold beats 37.1° by at least a margin N. N was fixed from noise before the sweep was read, and came out as N = 3.
 - **Decided (D56): (a), reported as a limit.** **[Shannyn]** "Close groups of obstacles need an aimed jump. The Giant Fiber escape fires at a size threshold with a natural spread and doesn't aim…"
 - **A later proposal, (e)** (`fix2_group_view.md`): show a group of touching spikes from its far end. It was **declined before anything was built (D58).** The double spike is shown correctly, and the fly fails it because its timing varies. Making up for that would be our code aiming the jump.
+- **(b), a later-threshold variant, not raised (D63).** D56 allowed (b) to be raised again only if fix 1 passed its held-out bar. It did (D61), but we chose not to raise it: any mean other than the measured 39° would be chosen for performance, which is tuning even inside the real fly's range (`fix2_design.md`, argued before any result). Nothing was run. The no-brain window (a 50° mean completes 7 training levels against 0) is reported as an ideal-fly result, not a fly result.
 
 **Fix 3, the ship.** Its condition was fixed before any iteration-2 run: only if fixes 1 and 2 let the cube reach a ship section. No run did, so **it stopped (D59).** The ship's limit stays Part 1's finding (D53).
 
@@ -152,4 +153,4 @@ Both arms were run fresh on iteration 1's levels, so the arms are treated identi
 - Every closed-loop run logs every frame for the replay viewer (D19).
 - Replays show the fly's recorded activity unaltered, and label our input separately from its spikes.
 - Frames where fix 1 changed the input carry "θ shown from landing level, our construction".
-- Every Part 2 video and figure carries D55's exploratory label.
+- Every Part 2 video and figure carries D55's exploratory label: figures in their footer, replays as a second line under "SIMULATION REPLAY", added for every run whose record says it's exploratory.
