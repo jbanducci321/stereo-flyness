@@ -122,15 +122,26 @@ DRIVER_LABELS = {  # hard rule 10, D19: a replay always says who controlled the 
     "bot": "BOT-DRIVEN: the bot controls the player; the brain only watches. Not the fly playing",
 }
 LABEL_STRIP = 30  # px under the game view, for the driver label only
+EXPLORATORY_NOTE = "EXPLORATORY (D55): interface adjusted after seeing Stereo Madness; brain wiring unchanged"
+NOTE_LINE = 22  # px added to the strip for the exploratory note (iteration-2 runs)
 _fonts: dict[int, pygame.font.Font] = {}
 
 
 def game_area(surface: pygame.Surface, timeline: Timeline) -> pygame.Surface:
     """The part of `surface` the game is drawn in: all of it, less the label strip on brain runs."""
-    if DRIVER_LABELS.get(getattr(timeline, "driver", None)) is None:
+    strip = label_strip(timeline)
+    if not strip:
         return surface
     w, h = surface.get_size()
-    return surface.subsurface((0, 0, w, h - LABEL_STRIP))
+    return surface.subsurface((0, 0, w, h - strip))
+
+
+def label_strip(timeline: Timeline) -> int:
+    """Height of the label strip: none for plain game runs, one line for brain runs, two when the
+    run is exploratory (iteration 2, D55: every Part 2 video carries that label)."""
+    if DRIVER_LABELS.get(getattr(timeline, "driver", None)) is None:
+        return 0
+    return LABEL_STRIP + (NOTE_LINE if getattr(timeline, "exploratory", False) else 0)
 
 
 def font(size: int) -> pygame.font.Font:
@@ -146,15 +157,21 @@ def font(size: int) -> pygame.font.Font:
 
 def draw_driver_label(surface: pygame.Surface, timeline: Timeline) -> None:
     """Who controlled the player, drawn on every frame of a brain run (overlay or not), in its own
-    strip at the bottom of `surface` (render_frame keeps the game out of it)."""
+    strip at the bottom of `surface` (render_frame keeps the game out of it). Exploratory runs get
+    a second line saying so."""
     label = DRIVER_LABELS.get(getattr(timeline, "driver", None))
     if label is None:
         return
     w, h = surface.get_size()
-    surface.fill(COLOURS["outline"], pygame.Rect(0, h - LABEL_STRIP, w, LABEL_STRIP))
+    strip = label_strip(timeline)
+    top = h - strip
+    surface.fill(COLOURS["outline"], pygame.Rect(0, top, w, strip))
     colour = COLOURS["death"] if timeline.driver == "bot" else COLOURS["ground_line"]
     text = font(18).render(label, True, colour)
-    surface.blit(text, (16, h - LABEL_STRIP + (LABEL_STRIP - text.get_height()) // 2))
+    surface.blit(text, (16, top + (LABEL_STRIP - text.get_height()) // 2))
+    if strip > LABEL_STRIP:
+        note = font(16).render(EXPLORATORY_NOTE, True, colour)
+        surface.blit(note, (16, top + LABEL_STRIP - 4 + (NOTE_LINE - note.get_height()) // 2))
 
 
 def _visible_boxes(timeline: Timeline, cam: Camera) -> list[Box]:

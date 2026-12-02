@@ -27,10 +27,12 @@ class TickView:
 class Timeline:
     """Per-tick view data for one run, starting with tick 0 (the start position)."""
 
-    def __init__(self, level: Level, log: RunLog, driver: str | None = None, brain=None):
+    def __init__(self, level: Level, log: RunLog, driver: str | None = None, brain=None,
+                 exploratory: bool = False):
         self.level = level
         self.summary = log.summary
         self.driver = driver  # "fly" or "bot" for brain runs (run.json); None for plain game runs
+        self.exploratory = exploratory  # iteration-2 runs (run.json status), labelled as such (D55)
         self.brain = brain  # a viewer.brain_panel.BrainTrack for brain runs, drawn under the game; or None
         df = log.to_frame()
         start_mode = level.start_mode

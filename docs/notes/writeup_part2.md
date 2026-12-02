@@ -1,12 +1,14 @@
-# Write-up, Part 2: iteration 2, exploratory (skeleton)
+# Write-up, Part 2: iteration 2, exploratory
 
 *Jacob, 2026-11-15. **Written before any iteration-2 result exists**, as Part 1's results were written before Stereo Madness was run: the order, the headings and the wording for each possible outcome are fixed now, so the results can't shape how they're framed. Nothing below changes after the runs except the blanks. Every number that goes in is copied from the decision log or the note it cites. **[Shannyn]** marks her framing; **[after …]** marks what's filled in once that step's results are opened. Part 1 is `docs/notes/writeup_results.md`, tagged `v1.0-research`, and isn't changed by anything here.*
+
+*Filled in as each result was opened, 2026-11-15 to 2026-11-26 (D56–D63); every blank is now filled. Still to write: the discussion (D2, items 1–4) and the merged item 5.*
 
 **How to read Part 2:**
 - **It's exploratory.** Every result, figure and video carries: *"exploratory: interface adjusted after seeing Stereo Madness; brain wiring unchanged"* (D55).
 - **The brain never changed.** The connectome is the same frozen FlyWire v783 model as Part 1; only our interface (`src/stereo_flyness/interface/`) changed, one fix at a time.
 - **Fixes are judged on general levels, never on Stereo Madness.** Stereo Madness is spent as a held-out test (D54); in Part 2 it shows only how far the fly then gets.
-- **The fly of record is unchanged:** calibrated to the real fly's mean threshold (39°), R = 150 Hz. Any variant is labelled and reported second.
+- **The fly of record is unchanged:** calibrated to the real fly's mean threshold (39°), R = 150 Hz. Any variant is labelled and reported second; none was run (D63).
 - Every rule for judging a result was written down before the result was seen. A result against a prediction is reported as plainly as one that matched.
 
 ---
@@ -16,7 +18,7 @@
 Part 1 ended at two walls in Stereo Madness's first section (R8): the double spike (7 of 10 runs) and the pits after a raised platform (2 of 10). Part 2 asks how far the same fly gets once our interface stops limiting it.
 
 - **Fix 1, the pits: (ii) the landing-level view, with (i) true optics reported alongside** (`docs/notes/fix1_design.md`). **[Shannyn's agreed wording]** "From on top of a platform, pits below the edge never loom with true optics (they peak at 7–14°, below the ~39° threshold). We therefore show on-course objects as they would look from the level the object stands at. This is our encoding's prediction, not something the fly's eye computes; the fly's contribution is when it jumps." Our code supplies the foresight; the fly supplies the timing. No claim that flies use looming to cross gaps.
-- **Fix 2, close obstacles** (`docs/notes/fix2_design.md`): first a no-brain check. The default is to report the double spike as a limit of a one-shot escape reflex; a later-threshold fly is allowed only as a labelled variant that passes a margin fixed in advance.
+- **Fix 2, close obstacles** (`docs/notes/fix2_design.md`): first a no-brain check. The default is to report the double spike as a limit of a one-shot escape reflex; a later-threshold fly is allowed only as a labelled variant that passes a margin fixed in advance. The no-brain check found that window, and after fix 1 counted we chose not to raise it (D63, P6): the double spike is reported as a limit.
 - **Fix 3, the ship:** only after fixes 1 and 2, and only if they let the cube reach a ship section (D55). None did, so fix 3 stopped (D59, P7).
 
 ## P2. The new levels
@@ -118,7 +120,7 @@ On iteration 1's levels, fix 1 changed the input on 16 of 20 levels, and the fly
 
 *Only if fixes 1 and 2 let the cube reach a ship section. A new output rule, argued on its own merits (D55). If no run reaches a ship section, this section says so and stops.*
 
-**No run reached a ship section, so fix 3 stops here (D59).** Part 1's furthest Stereo Madness run reached 10.9%, short of the first ship portal (~30%); the iteration-2 levels are cube only; and the double and triple spikes, which come before the ship, stay a limit (D56, D58). Testing the ship on ship-only levels instead would have changed this condition after seeing the cube results. The ship's own limit stays Part 1's finding (D53: DNp22 can't fire fast enough to descend); fixing it would need a new output rule, and is named as future work in the discussion.
+**No run reached a ship section, so fix 3 stops here (D59).** Part 1's furthest Stereo Madness run reached 10.9%, short of the first ship portal (~30%); the iteration-2 levels are cube only; and the double and triple spikes, which come before the ship, stay a limit (D56, D58). Testing the ship on ship-only levels instead would have changed this condition after seeing the cube results. The ship's own limit stays Part 1's finding (D53: DNp22 can't fire fast enough to descend); fixing it would need a new output rule, and is named as future work in the discussion. The Stereo Madness new-seed runs later bore this out: with fix 1 the furthest run reached 15.0%, still short of the portal (D62, P8).
 
 ## P8. Stereo Madness, new seeds
 
@@ -143,7 +145,7 @@ Part 1's runs are context, not a comparison: different seeds and no fix 1. Nothi
 
 **Reading:** fix 1 removes the pit wall on Stereo Madness as it did on the held-out levels, and moves the death forward. The median holds because the double spike comes first (P6). Fix 1 changed frames in 88 of 100 runs; the other 12 died before the first place it acts.
 
-**Interpretation (D62; from the run logs, not a result):** the new wall, the spike at x 3072, is an encoding limit of the kind Part 1 already found (D44 (b)), not fix 1. The spike sits on the raised row the cube lands on, and our encoding shows it with its block as one 60-unit column, so it looms early and the fly jumps too soon (θ 27–40°, at gaps of 80–125). Checking it with the ideal fly would be an extra Stereo Madness run, which needs both of us to agree.
+**Interpretation (D62; from the run logs, not a result):** the new wall, the spike at x 3072, is an encoding limit of the kind Part 1 already found (D44 (b)), not fix 1. The spike sits on the raised row the cube lands on, and our encoding shows it with its block as one 60-unit column, so it looms early and the fly jumps too soon (θ 27–40°, at gaps of 80–125). Checking it with the ideal fly would be an extra Stereo Madness run; we agreed the run logs are enough and didn't run it, so this stays an interpretation (L2).
 
 **Videos (local only, D9):** the run closest to the median (seed 109, 9.2%) and, captioned "the furthest of 100", seed 188 (15.0%).
 
@@ -210,5 +212,19 @@ Hit or miss each, by the rules in the notes that hold them, no partial credit.
 
 ## Videos and figures
 
-- Every Part 2 video and figure carries the exploratory label (D55), and replays label the landing-level frames: "θ shown from landing level, our construction".
-- Figures go to `results/iteration2/figures/` (not committed).
+- Every Part 2 video and figure carries the exploratory label (D55): figures in their footer, replays as a second line under "SIMULATION REPLAY". Replays also label the landing-level frames: "θ shown from landing level, our construction".
+- Figures go to `results/iteration2/figures/` and replays to `results/replays/iteration2/` (neither committed; Stereo Madness replays stay local, D9).
+
+**Proposed picks** *(Jacob, 2026-11-30, for Shannyn to cut or change; numbers from the D-entries cited)*:
+
+| Where | File | Caption |
+|---|---|---|
+| P4 | `fig1_levels_past.png` | **Fix 1 gets the fly past drops into pits.** Levels where 2 of 3 seeds get past the first fix-case drop: training 0 → 12 of 47 (D57), held-out 0 → 10 of 39 (D61). Whole-brain fly of record, seeds 0–2. |
+| P4 / P5 | `fig2_drops_by_k.png` | **The real fly clears drops nearly as often as the ideal fly, except when the pits start two cells out.** Fix-case drops cleared by k = 0 / 1 / 2, with fix 1 (ii): ideal fly 14/15, 4/5, 0/11 (D56); real fly in training 30/34, 14/18, 0/29 (D57); held-out 20/25, 23/34, 1/25 (D61). Unfixed, none at any k. At k = 2 the pits reach the threshold only after the cube has left the edge. |
+| P4 / P5 | `fig3_where_it_dies.png` | **Fix 1 moves the death to the double spike.** Deaths at fix-case drops / the double spike, unfixed → fixed: training 68 → 37 / 15 → 32 (D57), held-out 62 → 40 / 14 → 24 (D61). The double spike is a limit of the escape reflex's timing spread (D56, D58, D63). |
+| P8 | `fig4_sm_where_runs_ended.png` | **Stereo Madness: fix 1 empties the pits, the median holds.** Where 100 runs ended, seeds 100–199, against Part 1's seeds 0–99 as context (D62). Not a test. |
+| P5 | `heldout_k0_cube-hard-2000006_seed0_unfixed.mp4` / `_fixed.mp4` | **The same fly, the same seed, with and without fix 1.** Identical until fix 1 first shows the pits from the platform; unfixed, the fly sees 3° and walks off into them; fixed, it fires at 39.2° and clears them (D61, interpretation from the replay). Side by side. |
+| P5 | `heldout_k2clear_cube-easy-2000004_seed0.mp4` | **The one k = 2 drop cleared** (1 of 25): the cube lands late on the platform and the fly fires early in its spread (D61). Shown as the exception, not the rule. |
+| P5 | `noharm_cube-hard-1000002_seed1_unfixed.mp4` / `_fixed.mp4` | **The one level fix 1 improved in the no-harm check** (a slab bridge over pits): unfixed, the fly walks off the end of a slab; fixed, the pits ahead are shown from landing level (53°) and it jumps to the next slab (D61, interpretation from the replay). Optional; the table may be enough. |
+| P8 | `sm_showcase_median_seed109.mp4` | **Stereo Madness, the run closest to the median** (seed 109, 9.2%; D62). Local only (D9). |
+| P8 | `sm_furthest_of_100_seed188.mp4` | **"The furthest of 100"** (seed 188, 15.0%): past the pits and the spike on blocks, the only run to die in the long pit strip (x ≈ 3960; D62). Local only (D9); never the headline. |
