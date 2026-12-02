@@ -170,7 +170,7 @@ Hit or miss each, by the rules in the notes that hold them, no partial credit.
    - **What it shows:** the escape circuit is a good timer once given a warning in the form it responds to. It doesn't show that flies anticipate falls: real flies judge gaps by sight, most likely from parallax, and cross by climbing (Pick & Strauss 2005).
 
 3. **Spread, not threshold.** A fly firing at exactly 39° clears the double spike, so the threshold isn't the problem.
-   - **The cause is variation.** The model fly's first spike varies (37.1 ± 7.3°, R2) around the obstacle's edge at 38°, and the real fly clears it 48% of the time, as the spread predicts (D56; `fix2_group_view.md`). Real flies vary more (39 ± 14°; von Reyn et al. 2014).
+   - **The cause is variation.** The model fly's first spike varies (37.1 ± 7.3°, R2) around the obstacle's edge at 38°, and the real fly clears it 48% of the time (44 of 91 in the step 3 runs, D57; `fix2_group_view.md`), as the spread predicted (48%, D56). Real flies vary more (39 ± 14°; von Reyn et al. 2014).
    - **Moving the mean would be tuning.** A 50° mean would complete more levels in the no-brain check (D56), but any mean other than the measured 39° is chosen for performance (D63, argued before any result). Part 1 already showed that later isn't simply better (R8.2).
    - **Triple spikes and close pairs are out of reach.** They need θ ≥ ~94°, outside anything measured in real flies (`fix2_design.md`).
    - **The finding:** in a timing game, an escape reflex's variability shows up as a success rate, not as a skill to improve. We report it as a property of the reflex (D56, D58, D63).
