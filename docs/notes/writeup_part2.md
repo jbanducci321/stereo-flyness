@@ -157,11 +157,31 @@ Hit or miss each, by the rules in the notes that hold them, no partial credit.
 
 ## D2. Discussion
 
-**[Shannyn]** leads; outline only, written before any iteration-2 result:
-1. **What the interface was hiding:** how much of Part 1's wall was ours, not the fly's.
-2. **Foresight vs timing:** what it means that our code supplies the prediction and the fly only the moment (fix 1).
-3. **Spread, not threshold:** the double spike as a property of an escape reflex in a timing game (fix 2).
-4. **What still needs a new mechanism:** landing onto things (slabs), aimed jumps (triple spikes, close pairs), graded descent (the ship).
+**[Shannyn]** leads. The four headings were outlined before any iteration-2 result; items 1–4 were written on 2026-12-02, after all of them (D56–D63), from the numbers on record.
+
+1. **What the interface was hiding.** Of Part 1's two walls in Stereo Madness, one was ours and one was the fly's.
+   - **The pits were ours.** From a platform our encoding never let them loom (D47). With fix 1, held-out drops cleared went from 0 of 62 to 44 of 84 (D61), and no Stereo Madness run died there (D62). Once warned, the real fly cleared drops nearly as often as the ideal fly (52–54% against 58%). So the interface was hiding competence as well as causing failure.
+   - **The double spike is the fly's.** Our encoding shows it correctly (an ideal 39° fly clears 13 of 13, D56). It still comes first in Stereo Madness, so the median didn't move (9.2%, D62).
+   - **We find our limits only where the fly reaches.** Past the pits, the next wall was another of ours, the spike-on-block column Part 1 had already named (D44 (b); 37 of 38 runs, D62, from the run logs). "How much was ours" counts only the walls the fly has reached.
+
+2. **Foresight vs timing.** With fix 1, our code predicts where the pits will be and the fly decides when to jump.
+   - **The fly's half is real.** Where the pits start at or one cell from the edge, the real fly clears them almost as often as the ideal fly. Two cells out, both fail, because the pits reach threshold only after the cube has left the edge (D56, D57, D61). The one exception came from an early spike in the fly's spread (θ = 29.4°, D61): the variability that loses the double spike won this drop.
+   - **Our half is more than the prediction.** The fly never jumped at a plain step-down (D57, D61), but only because nothing looms there in our encoding. Which edges get a warning is also our choice.
+   - **What it shows:** the escape circuit is a good timer once given a warning in the form it responds to. It doesn't show that flies anticipate falls: real flies judge gaps by sight, most likely from parallax, and cross by climbing (Pick & Strauss 2005).
+
+3. **Spread, not threshold.** A fly firing at exactly 39° clears the double spike, so the threshold isn't the problem.
+   - **The cause is variation.** The model fly's first spike varies (37.1 ± 7.3°, R2) around the obstacle's edge at 38°, and the real fly clears it 48% of the time, as the spread predicts (D56; `fix2_group_view.md`). Real flies vary more (39 ± 14°; von Reyn et al. 2014).
+   - **Moving the mean would be tuning.** A 50° mean would complete more levels in the no-brain check (D56), but any mean other than the measured 39° is chosen for performance (D63, argued before any result). Part 1 already showed that later isn't simply better (R8.2).
+   - **Triple spikes and close pairs are out of reach.** They need θ ≥ ~94°, outside anything measured in real flies (`fix2_design.md`).
+   - **The finding:** in a timing game, an escape reflex's variability shows up as a success rate, not as a skill to improve. We report it as a property of the reflex (D56, D58, D63).
+
+4. **What still needs a new mechanism.** These limits can't be fixed by changing what the fly is shown without our code making the decision. That separates them from encoding limits like the spike-on-block column, which are ours to fix.
+   - **Gaps away from the edge** need a different cue, such as distance from parallax, not an earlier warning.
+   - **Aimed jumps** (triple spikes, close pairs): the reflex sets only when the jump happens, and the arc is the game's. Showing a spike group from its far end would have aimed the jump for the fly (declined, D58).
+   - **Landing onto things** is a different behaviour with its own output (objects landed onto stay invisible, agreed 2026-10-31). Once on a slab, the fly handles its far end (D61, from the replay).
+   - **Graded descent in the ship:** DNp22 can't fire fast enough (D53), still Part 1's finding (D59).
+   - Each asks the circuit we read out for a behaviour it wasn't built for. Item 5 lists what each would take.
+
 5. **What we'd do next:** **[Shannyn / Jacob]**, including option B for gaps (showing the edge) and the long-mode take-off.
 
    **[Jacob's draft for item 5, the engineering side; Shannyn to edit and add the biology]** Each item is something iteration 2 showed needs a new mechanism or a new readout, not another interface tweak:
