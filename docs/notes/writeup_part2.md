@@ -2,7 +2,7 @@
 
 *Jacob, 2026-11-15. **Written before any iteration-2 result exists**, as Part 1's results were written before Stereo Madness was run: the order, the headings and the wording for each possible outcome are fixed now, so the results can't shape how they're framed. Nothing below changes after the runs except the blanks. Every number that goes in is copied from the decision log or the note it cites. **[Shannyn]** marks her framing; **[after …]** marks what's filled in once that step's results are opened. Part 1 is `docs/notes/writeup_results.md`, tagged `v1.0-research`, and isn't changed by anything here.*
 
-*Filled in as each result was opened, 2026-11-15 to 2026-11-26 (D56–D63); every blank is now filled. Still to write: the discussion (D2, items 1–4) and the merged item 5.*
+*Filled in as each result was opened, 2026-11-15 to 2026-11-26 (D56–D63); every blank is now filled. The discussion (D2) was written on 2026-12-02, after all the results. Next: our read-through together.*
 
 **How to read Part 2:**
 - **It's exploratory.** Every result, figure and video carries: *"exploratory: interface adjusted after seeing Stereo Madness; brain wiring unchanged"* (D55).
