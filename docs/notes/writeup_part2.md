@@ -126,7 +126,7 @@ On iteration 1's levels, fix 1 changed the input on 16 of 20 levels, and the fly
 
 *Only how far the fly gets; never used to judge a fix. Seeds from 100 onwards, N fixed before each set and agreed by both of us (D55).*
 
-**Setup (D60, fixed before any run):** the fly of record with fix 1 (ii), ship B at 150 Hz, whole brain; N = 100, seeds 100–199; 100 runs from one clean commit, blind. The report was fixed before the runs, passed every check, and was checksummed before it was opened together (D62).
+**Setup (D60, fixed before any run):** the fly of record with fix 1 (ii), ship B at 150 Hz, whole brain; N = 100, seeds 100–199; 100 runs from one clean commit, blind. The report was fixed before the runs, passed every check, and was checksummed before it was opened together on 2026-11-18 (D62).
 
 **With fix 1, the median run on Stereo Madness is unchanged at 9.2%, because the double spike still ends half the runs. No run dies in the pits any more, and 38 of 100 get further than any run in Part 1.** None reaches the ship.
 
@@ -231,11 +231,11 @@ Hit or miss each, by the rules in the notes that hold them, no partial credit.
 | Where | File | Caption |
 |---|---|---|
 | P4 | `fig1_levels_past.png` | **Fix 1 gets the fly past drops into pits.** Levels where 2 of 3 seeds get past the first fix-case drop: training 0 → 12 of 47 (D57), held-out 0 → 10 of 39 (D61). Whole-brain fly of record, seeds 0–2. |
-| P4 / P5 | `fig2_drops_by_k.png` | **The real fly clears drops nearly as often as the ideal fly, except when the pits start two cells out.** Fix-case drops cleared by k = 0 / 1 / 2, with fix 1 (ii): ideal fly 14/15, 4/5, 0/11 (D56); real fly in training 30/34, 14/18, 0/29 (D57); held-out 20/25, 23/34, 1/25 (D61). Unfixed, none at any k. At k = 2 the pits reach the threshold only after the cube has left the edge. |
+| P4 / P5 | `fig2_drops_by_k.png` | **The real fly clears drops nearly as often as the ideal fly.** Except when the pits start two cells out. Fix-case drops cleared by k = 0 / 1 / 2, with fix 1 (ii): ideal fly 14/15, 4/5, 0/11 (D56); real fly in training 30/34, 14/18, 0/29 (D57); held-out 20/25, 23/34, 1/25 (D61). Unfixed, none at any k. At k = 2 the pits reach the threshold only after the cube has left the edge. |
 | P4 / P5 | `fig3_where_it_dies.png` | **Fix 1 moves the death to the double spike.** Deaths at fix-case drops / the double spike, unfixed → fixed: training 68 → 37 / 15 → 32 (D57), held-out 62 → 40 / 14 → 24 (D61). The double spike is a limit of the escape reflex's timing spread (D56, D58, D63). |
 | P8 | `fig4_sm_where_runs_ended.png` | **Stereo Madness: fix 1 empties the pits, the median holds.** Where 100 runs ended, seeds 100–199, against Part 1's seeds 0–99 as context (D62). Not a test. |
 | P5 | `heldout_k0_cube-hard-2000006_seed0_unfixed.mp4` / `_fixed.mp4` | **The same fly, the same seed, with and without fix 1.** Identical until fix 1 first shows the pits from the platform; unfixed, the fly sees 3° and walks off into them; fixed, it fires at 39.2° and clears them (D61, interpretation from the replay). Side by side. |
 | P5 | `heldout_k2clear_cube-easy-2000004_seed0.mp4` | **The one k = 2 drop cleared** (1 of 25): the cube lands late on the platform and the fly fires early in its spread (D61). Shown as the exception, not the rule. |
 | P5 | `noharm_cube-hard-1000002_seed1_unfixed.mp4` / `_fixed.mp4` | **The one level fix 1 improved in the no-harm check** (a slab bridge over pits): unfixed, the fly walks off the end of a slab; fixed, the pits ahead are shown from landing level (53°) and it jumps to the next slab (D61, interpretation from the replay). Optional; the table may be enough. |
 | P8 | `sm_showcase_median_seed109.mp4` | **Stereo Madness, the run closest to the median** (seed 109, 9.2%; D62). Local only (D9). |
-| P8 | `sm_furthest_of_100_seed188.mp4` | **"The furthest of 100"** (seed 188, 15.0%): past the pits and the spike on blocks, the only run to die in the long pit strip (x ≈ 3960; D62). Local only (D9); never the headline. |
+| P8 | `sm_furthest_of_100_seed188.mp4` | **"The furthest of 100"** (seed 188, 15.0%): past the pits and the spike on blocks, the only run to die in the long pit strip (x 3760.5–4489.5, D62; at x 3959.6, from its run record). Local only (D9); never the headline. |
