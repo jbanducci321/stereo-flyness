@@ -1,6 +1,6 @@
 # Write-up, Part 2: methods (draft)
 
-*Jacob, 2026-11-16. Written **while the held-out runs were going and before any result from them or from Stereo Madness's new seeds was seen**. It is drawn from settled decisions only (D55–D59, plus D60 once #87 is merged). Every number is copied from the decision log or the note it cites. It's a first draft for Shannyn to rewrite, cut or reorder, as with Part 1's methods (`writeup_methods.md`, `writeup_methods_4to7.md`). **[Shannyn]** marks where the biology framing is hers. Results go in `writeup_part2.md` (P1–P9), not here.*
+*Jacob, 2026-11-16. Written **while the held-out runs were going and before any result from them or from Stereo Madness's new seeds was seen**. It is drawn from settled decisions only (D55–D60). Checked against what ran on 2026-12-02: the held-out and Stereo Madness runs followed M6 and M7 as written (D61, D62). Every number is copied from the decision log or the note it cites. It's a first draft for Shannyn to rewrite, cut or reorder, as with Part 1's methods (`writeup_methods.md`, `writeup_methods_4to7.md`). **[Shannyn]** marks where the biology framing is hers. Results go in `writeup_part2.md` (P1–P9), not here.*
 
 *Every Part 2 section carries D55's label: "exploratory: interface adjusted after seeing Stereo Madness; brain wiring unchanged."*
 
@@ -73,7 +73,7 @@ The same order for every fix, each step fixed in writing before it ran:
   - **Plain edges stay silent.** Walking off onto empty ground puts nothing on the path.
 - **How big an on-course object looks (θ).** With true optics, option (i), pits below a platform peak at 7–14°, well under the 39° threshold, so they would loom without ever triggering a jump. **Option (ii), the landing-level view,** shows an object that's on course only because of the fall as it would look from an eye at the object's base level (its bottom + 15), at the true horizontal distance. Objects already on course keep their usual θ.
 
-**[Shannyn] Framing.** Our code supplies the foresight and the fly supplies the timing, as in ship design B. Her agreed wording: "From on top of a platform, pits below the edge never loom with true optics (they peak at 7–14°, below the ~39° threshold). We therefore show on-course objects as they would look from the level the object stands at. This is our encoding's prediction, not something the fly's eye computes; the fly's contribution is when it jumps." We make **no claim that flies use looming to cross gaps**: walking flies judge a gap's width by sight, most likely from the parallax of its far edge, and cross it by climbing, not by an escape jump (Pick & Strauss 2005).
+**[Shannyn] Framing.** Our code supplies the foresight and the fly supplies the timing, as in ship design B. Her wording, fixed before any result (2026-11-15): "From on top of a platform, pits below the edge never loom with true optics (they peak at 7–14°, below the ~39° threshold). We therefore show on-course objects as they would look from the level the object stands at. This is our encoding's prediction, not something the fly's eye computes; the fly's contribution is when it jumps." We make **no claim that flies use looming to cross gaps**: walking flies judge a gap's width by sight, most likely from the parallax of its far edge, and cross it by climbing, not by an escape jump (Pick & Strauss 2005).
 
 **Conditions:**
 - (i) is reported beside (ii) in every check;
@@ -144,7 +144,7 @@ Both arms were run fresh on iteration 1's levels, so the arms are treated identi
     - the first ship section cleared;
     - a complete run;
   - the frames fix 1 changed;
-  - the showcase replay: the run closest to the median (D54's rule).
+  - the showcase replay: the run closest to the median (D54's rule), and optionally "the furthest of 100", labelled (D60).
 - **Part 1's 100 runs** (seeds 0–99) are shown as context, not as a comparison: they are different seeds and had no fix.
 - The report was tested on Part 1's opened runs as stand-ins, and reproduced D54 exactly.
 
