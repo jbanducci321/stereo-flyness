@@ -16,9 +16,29 @@ The fly of record with fix 1 (ii) reached a **median 9.2%** of Stereo Madness, s
 
 Training and held-out levels show the same pattern: the runs fix 1 frees mostly die next at the double spike (D57, D61).
 
-**Evidence being gathered (local, no new runs):**
-- **A failure map** from every iteration-2 run already on disk. For each death it records what the fly was shown, when it fired, and whether it was early, late or never (`results/iteration3_prep/failure_map/`).
-- **A draft design note for the spike-on-block encoding** (`results/iteration3_prep/spike_on_block/`). Both will be summarised here once they're done.
+**The failure map (2026-12-06; local, from run logs already on disk, no new runs; `results/iteration3_prep/failure_map/`).** It reproduces D57's, D61's and D62's death counts exactly. Everything below is from the logs, and the attributions are interpretation.
+- **Stereo Madness, fix 1, 100 deaths:** 99 jumped too early, 1 other (the long pit strip). None jumped too late, and none failed to jump. In Part 1, all 35 deaths in the pits were "no jump".
+- **Double spike:** every death pressed at θ ≤ 37.1°, and every clear (38) at ≥ 37.8°, with no overlap. That's the spread straddling a boundary just above the fly's mean, as D56 predicted.
+- **x 3072:** the logged θ matches the merged 0–60 column exactly, and is 1.9× what the spike alone would give at that distance. Deaths pressed at 26.7–39.8°; the one run that got past pressed at 43.9°.
+- **Generated levels with fix 1 (training and held-out), 320 deaths in 330 runs:** 194 too early, 76 too late, 50 no jump. By cause:
+  - the double spike, 88;
+  - k = 2 drops walked off without a jump, 44;
+  - landing short of a 2-high face, 42;
+  - slabs, 36 (all late: the slab never looms);
+  - gap-2 pairs, 35;
+  - triple spikes and gap-1 pairs, 29.
+  - Rough split (interpretation): ~98 to our encoding, ~177 to the fly's timing, 46 unattributed.
+- **New, to check:**
+  - gap-2 pairs fail the opposite way to the double spike (deaths fire *later* than clears), apparently because the second spike drops out of view after landing;
+  - 23 of 77 "fix-case drop" deaths hit the 2-high face before the pits, not the pits.
+- **Two wording corrections for the log:**
+  - D62 says all 37 runs at x 3072 "came down on the spike". 36 did; seed 177 landed just short and walked in.
+  - D54's "fires at ~36–38°" at the double spike: Part 1's fatal presses span 20–37°.
+
+**The spike-on-block mechanism (draft design note, `results/iteration3_prep/spike_on_block/design_note_draft.md`; scripted-cube geometry, not a fly result).**
+- **Where it happens:** `interface/encoding.py` `obstacles()` merges touching cells in a column regardless of kind (line 86), so a block plus the spike on it becomes one 0–60 object.
+- **What that costs:** standing on a 1-block row, the merged column reaches 39° at a gap of 82, the spike alone only at 42, so the jump comes ~128 ms early and lands on the spike. Under the fly's spread (37.1 ± 7.3°), about 24% of approaches clear today, against about 97% if the spike were seen by itself.
+- **Where the feature appears in our levels:** iteration-1 training 22 levels, iteration-2 training 8, iteration-1 held-out 9, iteration-2 held-out 11. That's enough for training checks; the judge has to be a third held-out suite.
 
 ## What iteration 3 is, and isn't
 
@@ -56,6 +76,12 @@ Training and held-out levels show the same pattern: the runs fix 1 frees mostly 
   - it's a limit of our encoding, already named in Part 1 (D44 (b)) and Part 2 (L2);
   - it's the cheapest fix;
   - it decides nothing for the fly.
+- **Options in the draft note:**
+  - (0) report it as a limit;
+  - **A2, support clip (the draft's recommendation):** while the cube stands on a raised surface that runs level and unbroken to the object, hide the part of the object below that surface. That's plain occlusion, extending D47's floor clip. It adds no new dial, leaves fix 1's frames identical, and shows nothing new, so landing onto things stays invisible;
+  - A1, occlusion everywhere: changes θ on 96 of 100 training levels, so it's too broad and would be reported beside A2 only;
+  - B, separate objects by kind: reverses D41 ("the fly can't tell them apart"), so it's our code deciding what the threat is, and is declined.
+  - The draft's candidate gate: the spread-aware ideal fly clears ≥ 85% of spikes on blocks on both training suites, and nothing else changes. The gate and predictions are for Shannyn to set.
 - **Its limits:** it must be defined for any spike on any raised block, never from Stereo Madness's layout, and checked on generated levels that contain the feature. It moves the wall forward, not the median: the double spike still comes first.
 
 **Fix 5: a second take-off mode (the fly's own circuitry; Shannyn leads the biology).**
